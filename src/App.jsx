@@ -31,10 +31,30 @@ const DATA = {
   projects: [
     {
       title: "WorkNest - Job Portal",
-      desc: "A job portal platform built with Spring Boot, Thymeleaf, and MySQL, featuring separate candidate and recruiter registration/login flows with session-based authentication, layered architecture (Controller–Service–Repository), and JPA-backed data persistence.",
+      desc: "A recruitment platform connecting candidates and recruiters, with job posting, candidate applications, interview scheduling, and email notifications. Built with Spring Boot, Thymeleaf, and MySQL using a layered architecture and JPA for data persistence.",
       stack: ["Spring Boot", "Thymeleaf", "MySQL"],
       links: { code: "https://github.com/dhananjaykadam1260-cell/workNest---job-portal-Projet.git" },
       icon: "💼",
+    },
+    {
+      title: "Movie Ticket System",
+      desc: "A movie booking application with movie listings, theatre and show management, seat selection, and booking expiry. Includes simulated checkout, PDF tickets, email delivery, and an admin interface for managing movies and shows.",
+      stack: ["React", "Spring Boot", "REST APIs"],
+      links: {
+        frontend: "https://github.com/dhananjaykadam1260-cell/movie-booking-frontend.git",
+        backend: "https://github.com/dhananjaykadam1260-cell/movie-booking-backend.git",
+      },
+      icon: "🎬",
+    },
+    {
+      title: "iPhoneFixit",
+      desc: "A full-stack application with a responsive React frontend, a Spring Boot REST API, MySQL data storage, and an admin interface. Organised into separate frontend and backend repositories, with environment-based database and application URL configuration.",
+      stack: ["React", "Spring Boot", "MySQL", "REST APIs"],
+      links: {
+        frontend: "https://github.com/dhananjaykadam1260-cell/iphonefixit-frontend.git",
+        backend: "https://github.com/dhananjaykadam1260-cell/iphonefixit-backend.git",
+      },
+      icon: "📱",
     },
     {
       title: "VitaVest",
@@ -88,7 +108,7 @@ const DATA = {
   ],
 
   stats: [
-    { label: "Projects", value: "6+" },
+    { label: "Projects", value: "8" },
     { label: "Technologies", value: "20+" },
     { label: "Experience", value: "1+ Years" },
   ],
@@ -261,7 +281,7 @@ function App() {
             <div className="hero-stats">
               {DATA.stats.map((s) => (
                 <div key={s.label} className="stat-item">
-                  <div className="stat-value">{s.value}</div>
+                  <div className="stat-value">{s.label === "Projects" ? DATA.projects.length : s.value}</div>
                   <div className="stat-label">{s.label}</div>
                 </div>
               ))}
@@ -390,24 +410,30 @@ function App() {
                   </div>
                 </div>
 
-                <div className="project-footer">
-                  <a
-                    href={p.links.code}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="project-link"
-                  >
-                    View Code
-                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                      <path
-                        d="M6 12L10 8L6 4"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                      />
-                    </svg>
-                  </a>
-                </div>
+                {Object.keys(p.links).length > 0 && (
+                  <div className="project-footer">
+                    {Object.entries(p.links).map(([type, href]) => (
+                      <a
+                        key={type}
+                        href={href}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="project-link"
+                        aria-label={`${p.title}: ${type === "code" ? "view source code" : `${type} source code`}`}
+                      >
+                        {type === "frontend" ? "Frontend" : type === "backend" ? "Backend" : "View Code"}
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                          <path
+                            d="M6 12L10 8L6 4"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                          />
+                        </svg>
+                      </a>
+                    ))}
+                  </div>
+                )}
               </article>
             ))}
           </div>
