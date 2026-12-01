@@ -39,6 +39,17 @@ const DATA = {
       icon: "📱",
     },
     {
+      title: "Portfolio Website",
+      category: "Frontend",
+      desc: "A responsive personal portfolio built with React and Vite to present my profile, skills, projects, experience, and contact options. It features a sticky navigation bar that highlights the active section, a scroll progress indicator, a mobile menu, and category filters for browsing projects. The contact section offers email with one-click copy, phone, and WhatsApp links, along with GitHub and LinkedIn profiles, and sections animate into view as you scroll.",
+      stack: ["React", "Vite"],
+      links: {
+        demo: "https://portfolio-l0k2.onrender.com/",
+        code: "https://github.com/dhananjaykadam1260-cell",
+      },
+      icon: "🎨",
+    },
+    {
       title: "WorkNest - Job Portal",
       category: "Spring Boot",
       desc: "A recruitment platform connecting candidates and recruiters, with job posting, candidate applications, interview scheduling, and email notifications. Built with Spring Boot, Thymeleaf, and MySQL using a layered architecture and JPA for data persistence.",
@@ -88,14 +99,6 @@ const DATA = {
       stack: ["JSP", "Servlets", "JDBC", "MySQL"],
       links: { code: "https://github.com/dhananjaykadam1260-cell" },
       icon: "💪",
-    },
-    {
-      title: "Portfolio Website",
-      category: "Frontend",
-      desc: "Responsive portfolio with clean sections, projects, and direct contact links.",
-      stack: ["React", "Vite"],
-      links: { code: "https://github.com/dhananjaykadam1260-cell" },
-      icon: "🎨",
     },
   ],
 
@@ -163,6 +166,14 @@ function App() {
       `Hi ${DATA.name},\n\nI saw your portfolio and would like to connect.\n\nThanks,`
     );
     return `mailto:${DATA.email}?subject=${subject}&body=${body}`;
+  }, []);
+
+  const gmailHref = useMemo(() => {
+    const subject = encodeURIComponent(`Portfolio Contact - ${DATA.name}`);
+    const body = encodeURIComponent(
+      `Hi ${DATA.name},\n\nI saw your portfolio and would like to connect.\n\nThanks,`
+    );
+    return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(DATA.email)}&su=${subject}&body=${body}`;
   }, []);
 
   const whatsappHref = useMemo(() => {
@@ -303,63 +314,18 @@ function App() {
                 <span className="dot-sep">•</span>
                 <span className="loc-text">📍 {DATA.location}</span>
               </div>
-            </div>
 
-            {/* Futuristic Profile & Architecture Card */}
-            <aside className="hero-right">
-              <div className="profile-showcase">
-                <div className="profile-top">
-                  <div className="avatar-frame" aria-hidden="true">
-                    <div className="avatar-core">
-                      <span>DK</span>
-                    </div>
-                  </div>
-                  <div className="profile-identity">
-                    <h2>{DATA.name}</h2>
-                    <p>{DATA.role}</p>
-                    <span className="profile-loc">{DATA.location}</span>
-                  </div>
-                </div>
-
-                <div className="focus-strip">
-                  {DATA.specialties.map((item) => (
-                    <span key={item} className="focus-pill">
-                      {item}
+              <div className="stats-row">
+                {DATA.stats.map((stat) => (
+                  <div key={stat.label} className="stat-card">
+                    <span className="stat-num">
+                      {stat.label === "Projects" ? DATA.projects.length : stat.value}
                     </span>
-                  ))}
-                </div>
-
-                <div className="mini-code-box">
-                  <div className="code-header">
-                    <span>Application.java</span>
-                    <span className="code-lang">Spring Boot</span>
+                    <span className="stat-lbl">{stat.label}</span>
                   </div>
-                  <pre>
-                    <code>
-                      <span className="tok-ann">@SpringBootApplication</span>
-                      {"\n"}
-                      <span className="tok-kw">public class</span>{" "}
-                      <span className="tok-type">PortfolioApplication</span> {"{\n"}
-                      {"  "}
-                      <span className="tok-kw">public static void</span> main(String[] args) {"{\n"}
-                      {"    "}SpringApplication.run(PortfolioApplication.class, args);
-                      {"\n  }\n}"}
-                    </code>
-                  </pre>
-                </div>
-
-                <div className="kpi-row">
-                  {DATA.stats.map((stat) => (
-                    <div key={stat.label} className="kpi-box">
-                      <span className="kpi-num">
-                        {stat.label === "Projects" ? DATA.projects.length : stat.value}
-                      </span>
-                      <span className="kpi-lbl">{stat.label}</span>
-                    </div>
-                  ))}
-                </div>
+                ))}
               </div>
-            </aside>
+            </div>
           </div>
         </section>
 
@@ -457,9 +423,7 @@ function App() {
             {visibleProjects.map((project, index) => (
               <article
                 key={project.title}
-                className={`surface-card project-tile ${
-                  index === 0 && activeFilter === "All" ? "is-featured" : ""
-                }`}
+                className="surface-card project-tile"
               >
                 <div className="tile-top">
                   <div className="tile-icon">{project.icon}</div>
@@ -549,6 +513,9 @@ function App() {
               <div className="contact-cta-row">
                 <a href={mailtoHref} className="btn-primary">
                   Send an Email ↗
+                </a>
+                <a href={gmailHref} target="_blank" rel="noreferrer" className="btn-secondary">
+                  Open in Gmail ↗
                 </a>
                 <a href={whatsappHref} target="_blank" rel="noreferrer" className="btn-secondary">
                   WhatsApp Chat ↗
