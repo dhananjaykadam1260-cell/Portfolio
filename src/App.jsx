@@ -20,7 +20,7 @@ const DATA = {
   skills: {
     Backend: ["Java", "Spring Boot", "Spring MVC", "Hibernate", "JPA", "REST APIs"],
     Frontend: ["React", "Vite", "HTML", "CSS", "Bootstrap"],
-    Database: ["MySQL", "PostgreSQL"],
+    Database: ["MySQL", "PostgreSQL", "Redis", "MongoDB"],
     DevOps: ["Linux", "Git", "Docker", "AWS EC2", "Nginx", "GitHub Actions", "CI/CD", "Kubernetes"],
     Tools: ["Postman", "GitHub", "VS Code", "IntelliJ IDEA", "Eclipse"],
   },
@@ -511,9 +511,6 @@ function App() {
               </p>
 
               <div className="contact-cta-row">
-                <a href={mailtoHref} className="btn-primary">
-                  Send an Email ↗
-                </a>
                 <a href={gmailHref} target="_blank" rel="noreferrer" className="btn-secondary">
                   Open in Gmail ↗
                 </a>

@@ -1229,6 +1229,13 @@ a {
   .container {
     padding: 0 18px;
   }
+  /* Keep the header on one line on phones: the DK badge stays, the name is hidden */
+  .logo-name {
+    display: none;
+  }
+  .header-actions {
+    gap: 8px;
+  }
   .hero-buttons .btn-primary,
   .hero-buttons .btn-secondary {
     flex: 1 1 100%;
